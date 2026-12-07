@@ -1,3 +1,12 @@
+# Version 0.8.1 Changelog
+
+## New Features
+- Added Minecraft 26.3 support on Fabric, Forge, and NeoForge.
+
+## Bug Fixes
+- Fixed players being disconnected when joining a dedicated Forge server. The server now registers the packet it uses to send the mod's settings to clients.
+- The Forge fix is included for Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, and 26.3.
+
 # Version 0.8.0 Changelog
 ## New Features
 - Falling trunks can damage and knock back entities, while leaves push them gently. Configure these effects in the new Physics category.
