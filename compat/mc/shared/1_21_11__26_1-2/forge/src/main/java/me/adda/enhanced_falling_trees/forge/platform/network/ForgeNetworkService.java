@@ -6,6 +6,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.ChannelBuilder;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
 
@@ -15,6 +16,8 @@ import java.util.function.BiConsumer;
 
 public class ForgeNetworkService implements NetworkService {
     private static final int PROTOCOL_VERSION = 1;
+    private static final int S2C_MESSAGE_ID = 0;
+    private static final int C2S_MESSAGE_ID = 1;
     private final Map<Identifier, SimpleChannel> channels = new HashMap<>();
 
     @Override
@@ -23,7 +26,7 @@ public class ForgeNetworkService implements NetworkService {
 
         System.out.println("c2s: " + id);
 
-        channel.messageBuilder(C2SBufferWrapper.class)
+        channel.messageBuilder(C2SBufferWrapper.class, C2S_MESSAGE_ID, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(BufferWrapper::writeToBuffer)
                 .decoder(C2SBufferWrapper::new)
                 .consumerNetworkThread((bufferWrapper, context) -> {
@@ -40,7 +43,7 @@ public class ForgeNetworkService implements NetworkService {
 
         System.out.println("s2c: " + id);
 
-        channel.messageBuilder(S2CBufferWrapper.class)
+        channel.messageBuilder(S2CBufferWrapper.class, S2C_MESSAGE_ID, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(BufferWrapper::writeToBuffer)
                 .decoder(S2CBufferWrapper::new)
                 .consumerNetworkThread((bufferWrapper, context) -> {
