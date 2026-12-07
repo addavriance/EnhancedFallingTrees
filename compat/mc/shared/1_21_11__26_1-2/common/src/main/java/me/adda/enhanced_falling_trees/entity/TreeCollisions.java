@@ -147,7 +147,7 @@ final class TreeCollisions {
 	private static void markMoved(LivingEntity entity) {
 		// Players move themselves, so the server has to send them the new velocity
 		if (entity instanceof Player) {
-			entity.hurtMarked = true;
+			TreeMotionSync.markVelocityForSync(entity);
 		}
 	}
 

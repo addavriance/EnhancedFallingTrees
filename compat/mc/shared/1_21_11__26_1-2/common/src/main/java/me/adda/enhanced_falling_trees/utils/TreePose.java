@@ -64,11 +64,11 @@ public final class TreePose {
 		int nextWidth = getWidthAtDistance(blocks, distance + 1, direction, treeType);
 
 		return nextWidth >= currentWidth * 0.7 &&
-				blocks.containsKey(new BlockPos(direction.getUnitVec3i().multiply(distance + 1)));
+				blocks.containsKey(BlockPos.ZERO.relative(direction, distance + 1));
 	}
 
 	private static int getWidthAtDistance(Map<BlockPos, BlockState> blocks, int distance, Direction direction, TreeType treeType) {
-		BlockPos center = new BlockPos(direction.getUnitVec3i().multiply(distance));
+		BlockPos center = BlockPos.ZERO.relative(direction, distance);
 		int width = 0;
 
 		for (int x = -MAX_TREE_RADIUS; x <= MAX_TREE_RADIUS; x++) {
